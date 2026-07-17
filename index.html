@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure Skin Care + Medical Spa — Surrey · Cloverdale, BC</title>
+<meta name="description" content="A refined spa and medical aesthetics studio in the heart of Surrey/Langley — customized facials, laser, and medical treatments for skin that looks quietly, naturally its best.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --slate:#33507a;
+  --azure:#7f9fc4;
+  --azure-soft:#a9c0dc;
+  --cream:#f6f2ea;
+  --ivory:#fbfaf6;
+  --ink:#3a3f49;
+  --muted:#6c7280;
+  --line:#e4ded2;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;font-weight:300;color:var(--ink);background:var(--ivory);line-height:1.7;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--slate);line-height:1.1}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--azure);font-weight:400;margin-bottom:18px}
+
+/* Buttons */
+.btn{display:inline-block;font-family:'Jost',sans-serif;font-weight:400;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;padding:15px 32px;border:none;cursor:pointer;transition:.35s;border-radius:2px}
+.btn-solid{background:var(--slate);color:var(--cream)}
+.btn-solid:hover{background:#28405f}
+.btn-outline{background:transparent;color:var(--slate);border:1px solid var(--azure)}
+.btn-outline:hover{background:var(--slate);color:var(--cream);border-color:var(--slate)}
+
+/* Nav */
+header{position:fixed;top:0;left:0;right:0;z-index:900;transition:.4s;padding:20px 0}
+header.scrolled{background:rgba(251,250,246,.96);box-shadow:0 4px 30px rgba(51,80,122,.08);padding:12px 0;backdrop-filter:blur(8px)}
+nav{display:flex;align-items:center;justify-content:space-between}
+.logo-box{background:var(--slate);padding:10px 18px;border-radius:3px;transition:.4s}
+header.scrolled .logo-box{padding:7px 14px}
+.logo-box img{height:34px;width:auto}
+.nav-links{display:flex;align-items:center;gap:34px;list-style:none}
+.nav-links a{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);transition:.3s;position:relative}
+header.scrolled .nav-links a{color:var(--slate)}
+.nav-links a:not(.btn):after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--azure);transition:.3s}
+.nav-links a:not(.btn):hover:after{width:100%}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.hamburger span{width:26px;height:2px;background:var(--cream);transition:.3s}
+header.scrolled .hamburger span{background:var(--slate)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+.hero-img{background:url('img/azure-skin-care-hero.jpg') center/cover no-repeat;position:relative}
+.hero-img:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(51,80,122,.12),transparent 60%)}
+.hero-text{background:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:110px 7vw 60px}
+.hero-text h1{font-size:clamp(3rem,6vw,5.2rem);margin:12px 0 22px}
+.hero-text .sub{font-size:1.05rem;color:var(--muted);max-width:460px;margin-bottom:20px}
+.hero-text .oneline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;color:var(--slate);margin-bottom:34px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+.hero-phone{font-size:.85rem;letter-spacing:.1em;color:var(--slate)}
+.hero-phone a{color:var(--slate);font-weight:400}
+
+/* Sections */
+section{padding:110px 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 60px}
+.section-head h2{font-size:clamp(2.4rem,4.5vw,3.6rem);margin-bottom:8px}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-visual{position:relative}
+.about-visual img{border:1px solid var(--line);padding:14px;background:var(--ivory);border-radius:3px}
+.about-visual .frame{position:absolute;inset:-18px;border:1px solid var(--azure-soft);border-radius:4px;z-index:-1}
+.caption-chip{position:absolute;bottom:-16px;left:26px;background:var(--slate);color:var(--cream);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:9px 18px;border-radius:2px}
+.about-text h2{font-size:clamp(2.2rem,4vw,3.2rem);margin:8px 0 24px}
+.about-text p{color:var(--muted);margin-bottom:18px}
+.accent-line{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:var(--slate);border-left:2px solid var(--azure);padding-left:20px;margin-top:26px}
+
+/* Treatments */
+#treatments{background:var(--cream)}
+.tgroup{margin-bottom:60px}
+.tgroup h3{font-size:1.7rem;letter-spacing:.04em;margin-bottom:6px;color:var(--slate)}
+.tgroup .rule{height:1px;background:var(--line);margin-bottom:26px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tcard{background:var(--ivory);border:1px solid var(--line);border-radius:3px;padding:28px 26px;cursor:pointer;transition:.35s;position:relative;overflow:hidden}
+.tcard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--azure);transform:scaleY(0);transform-origin:top;transition:.35s}
+.tcard:hover{box-shadow:0 18px 40px rgba(51,80,122,.1);transform:translateY(-4px)}
+.tcard:hover:before{transform:scaleY(1)}
+.tcard h4{font-size:1.45rem;margin-bottom:8px}
+.tcard .more{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--azure)}
+
+/* Reviews */
+.review-card{max-width:820px;margin:0 auto;text-align:center;background:var(--ivory);border:1px solid var(--line);border-radius:4px;padding:60px 50px;position:relative}
+.stars{color:var(--azure);letter-spacing:.25em;font-size:1.1rem;margin-bottom:24px}
+.review-card blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.6rem;line-height:1.4;color:var(--slate);margin-bottom:22px}
+.review-card cite{font-style:normal;letter-spacing:.15em;text-transform:uppercase;font-size:.78rem;color:var(--muted)}
+
+/* Contact */
+#contact{background:var(--slate);color:var(--cream)}
+#contact h2{color:var(--cream)}
+#contact .eyebrow{color:var(--azure-soft)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+.contact-info p{color:#d5ddea;margin-bottom:8px}
+.contact-info .label{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--azure-soft);margin-top:26px;margin-bottom:4px}
+.contact-info a{color:var(--cream);border-bottom:1px solid var(--azure)}
+.contact-info .big{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--cream)}
+.map-frame{border:1px solid rgba(169,192,220,.4);border-radius:4px;overflow:hidden;height:100%;min-height:340px}
+.map-frame iframe{width:100%;height:100%;min-height:340px;border:0;filter:grayscale(.2)}
+
+/* Footer */
+footer{background:#28405f;color:#cdd6e4;padding:60px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.foot-logo{background:var(--slate);display:inline-block;padding:10px 16px;border-radius:3px;margin-bottom:18px}
+.foot-logo img{height:32px}
+footer h5{font-family:'Jost';font-weight:400;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--azure-soft);margin-bottom:16px}
+footer ul{list-style:none}
+footer li{margin-bottom:9px}
+footer a{color:#cdd6e4;transition:.3s;cursor:pointer}
+footer a:hover{color:#fff}
+.foot-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:#cdd6e4;max-width:280px}
+.copy{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;text-align:center;font-size:.78rem;letter-spacing:.08em;color:#93a2bd}
+
+/* Modals */
+.modal-ov{position:fixed;inset:0;background:rgba(30,42,66,.6);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center;padding:24px}
+.modal-ov.open{display:flex}
+.modal{background:var(--ivory);border-radius:6px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:44px 44px 40px;position:relative;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.modal .close{position:absolute;top:18px;right:22px;background:none;border:none;font-size:1.8rem;color:var(--slate);cursor:pointer;line-height:1}
+.modal .eyebrow{margin-bottom:10px}
+.modal h3{font-size:2.2rem;margin-bottom:16px}
+.modal p{color:var(--muted)}
+.modal label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);margin:16px 0 6px}
+.modal input,.modal select,.modal textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:3px;font-family:'Jost';font-weight:300;font-size:.95rem;background:#fff;color:var(--ink)}
+.modal textarea{resize:vertical;min-height:90px}
+.modal .btn-solid{margin-top:26px;width:100%}
+.form-success{display:none;text-align:center;padding:30px 0}
+.form-success .check{width:60px;height:60px;border-radius:50%;background:var(--azure);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 20px}
+.form-success p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;color:var(--slate)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.reveal.show{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-img{min-height:44vh;order:-1}
+  .hero-text{padding:60px 32px}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:44px}
+  .tgrid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav-links{position:fixed;top:0;right:-100%;height:100vh;width:76%;max-width:320px;background:var(--slate);flex-direction:column;justify-content:center;gap:28px;transition:.4s;box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+  .nav-links.open{right:0}
+  .nav-links a,header.scrolled .nav-links a{color:var(--cream)}
+  .hamburger{display:flex;z-index:1001}
+}
+@media(max-width:560px){
+  .tgrid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:80px 0}
+  .modal{padding:36px 26px}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="logo-box"><img src="img/azure-logo.png" alt="Azure Skin Care + Medical Spa"></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#treatments">Treatments</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://www.instagram.com/azureskin.care/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a class="btn btn-solid" onclick="openBooking()">Book Now</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0">
+  <div class="hero-img"></div>
+  <div class="hero-text">
+    <div class="eyebrow">Surrey · Cloverdale · Est. Medical Spa</div>
+    <h1>Calm, considered skin care</h1>
+    <p class="sub">A refined spa and medical aesthetics studio in the heart of Surrey/Langley — customized facials, laser, and medical treatments for skin that looks quietly, naturally its best.</p>
+    <p class="oneline">Self-renewal, a few unhurried hours at a time.</p>
+    <div class="hero-btns">
+      <button class="btn btn-solid" onclick="openBooking()">Book a Consultation</button>
+      <a href="#treatments" class="btn btn-outline">Explore Treatments</a>
+    </div>
+    <div class="hero-phone">Call us · <a href="tel:6045753326">604-575-3326</a></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="frame"></div>
+        <img src="img/azure-skin-care-about.jpg" alt="Inside Azure Skin Care + Medical Spa">
+        <span class="caption-chip">Twenty Years in Surrey</span>
+      </div>
+      <div class="about-text reveal">
+        <div class="eyebrow">About Azure</div>
+        <h2>A family-run studio, twenty years in the making</h2>
+        <p>Located in the heart of urban Surrey and Langley, Azure Skin Care + Medical specializes in high-quality spa and medical treatments for both men and women. We offer customized facials, anti-aging and skincare products, microdermabrasion, chemical peels, laser hair removal, waxing, tinting, electrolysis, massage, and medical aesthetics.</p>
+        <p>Kamal has owned and operated the spa for over twenty years — many of our clients have been with us from the very beginning and become part of our extended family.</p>
+        <p>Under the expertise of Board Certified Dr. Byron Ham, who brings over 40 years of medical experience, Azure offers the finest medical aesthetics, skincare and anti-aging treatment available today.</p>
+        <p class="accent-line">Azure is an ideal place to spend a few hours for self-renewal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TREATMENTS -->
+<section id="treatments">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Our Menu</div>
+      <h2>Treatments</h2>
+      <p style="color:var(--muted)">Every treatment is tailored to you. Select any service to learn more.</p>
+    </div>
+    <div id="treatmentGroups"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Kind Words</div>
+      <h2>Reviews</h2>
+    </div>
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>“I have been a dedicated client of Azure for many, many years and have found the services and staff expertise to be first rate. Azure can easily compete with other Spas in the lower mainland. I confidently recommend Azure to all interested customers.”</blockquote>
+      <cite>— Yvonne V.</cite>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Visit Azure</div>
+      <h2>Contact & Location</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p class="label">Studio</p>
+        <p>204-6820 188 Street<br>Surrey, BC V4N 3G6<br>Cloverdale / Clayton</p>
+        <p class="label">Telephone</p>
+        <p class="big"><a href="tel:6045753326">604-575-3326</a></p>
+        <p class="label">Bookings</p>
+        <p>Use our on-site enquiry form and we'll be in touch to confirm.</p>
+        <p style="margin-top:18px"><button class="btn btn-outline" onclick="openBooking()" style="border-color:var(--azure-soft);color:var(--cream)">Book Now</button></p>
+        <p class="label">Follow</p>
+        <p><a href="https://www.instagram.com/azureskin.care/" target="_blank" rel="noopener">@azureskin.care</a></p>
+      </div>
+      <div class="map-frame reveal">
+        <iframe src="https://www.google.com/maps?q=204-6820%20188%20Street%2C%20Surrey%2C%20BC%20V4N%203G6&output=embed" loading="lazy" title="Azure Skin Care location"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="foot-logo"><img src="img/azure-logo.png" alt="Azure Skin Care + Medical Spa"></span>
+        <p class="foot-tag">Self-renewal, a few unhurried hours at a time.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#treatments">Treatments</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a onclick="openBooking()">Book Now</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li>204-6820 188 Street</li>
+          <li>Surrey, BC V4N 3G6</li>
+          <li><a href="tel:6045753326">604-575-3326</a></li>
+          <li><a href="https://www.instagram.com/azureskin.care/" target="_blank" rel="noopener">@azureskin.care</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 Azure Skin Care + Medical Spa. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- TREATMENT MODAL -->
+<div class="modal-ov" id="treatModal">
+  <div class="modal">
+    <button class="close" onclick="closeModal('treatModal')">&times;</button>
+    <div class="eyebrow" id="tmGroup"></div>
+    <h3 id="tmTitle"></h3>
+    <p id="tmDesc"></p>
+    <button class="btn btn-solid" style="margin-top:28px" onclick="closeModal('treatModal');openBooking(document.getElementById('tmTitle').textContent)">Book This Treatment</button>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-ov" id="bookModal">
+  <div class="modal">
+    <button class="close" onclick="closeModal('bookModal')">&times;</button>
+    <div id="bookForm">
+      <div class="eyebrow">Enquiry & Booking</div>
+      <h3>Request an Appointment</h3>
+      <p>Leave us your details and we'll be in touch to confirm your visit.</p>
+      <form onsubmit="return submitBooking(event)">
+        <label>Full Name</label>
+        <input type="text" required>
+        <label>Email</label>
+        <input type="email" required>
+        <label>Phone</label>
+        <input type="tel" required>
+        <label>Treatment of Interest</label>
+        <select id="bookTreatment"></select>
+        <label>Message</label>
+        <textarea placeholder="Tell us a little about what you're looking for..."></textarea>
+        <button type="submit" class="btn btn-solid">Send Enquiry</button>
+      </form>
+    </div>
+    <div class="form-success" id="bookSuccess">
+      <div class="check">✓</div>
+      <p>Thank you — we will be in touch shortly to confirm your appointment.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== Treatment data ===== */
+const groups=[
+ {name:"Skin Care, Beauty & Massage",items:[
+   ["Customized Facials","Facials tailored to your skin, using anti-aging and professional skincare lines including Dermalogica, Vivier, Colorescience, Teoxane and Endor. Our estheticians are trained to recognize skin concerns from mild to serious and advise you on the right regime and products."],
+   ["Microdermabrasion","A gentle resurfacing exfoliation treatment that refreshes tone and texture and helps prevent age-related wrinkling, spotting and sagging — proper care of your skin at its foundation."],
+   ["Chemical Peels","Professional exfoliation treatments to renew the surface of the skin, smooth texture and restore a healthier, brighter complexion."],
+   ["Silk Peel Dermal Infusion","A non-invasive treatment that exfoliates and simultaneously infuses the skin with targeted, condition-specific serums for immediate radiance."],
+   ["Relaxation Massage","Unwind and reset with a calming massage — part of Azure's spa essentials to promote a healthier lifestyle throughout mind, body and soul."],
+   ["Skincare Consultation","Sit down with our skin care professionals to build a personalized routine and product regime that keeps your skin in the best possible condition."]
+ ]},
+ {name:"Hair Removal & Beauty",items:[
+   ["Laser Hair Removal","Azure offers three types of hair removal depending on your preference and the colour and quantity of hair — a lasting solution for smooth, effortless skin."],
+   ["Waxing","Professional waxing for face and body, performed with care by our experienced estheticians. (No waxing Sunday & Monday.)"],
+   ["Electrolysis","A permanent hair removal solution, precise and effective, long trusted by our clients."],
+   ["Eyelash & Eyebrow Tinting","Tinting to define and frame — a great solution for an active lifestyle, with no smudging or re-applying."]
+ ]},
+ {name:"Advanced Skin Treatments",items:[
+   ["Venus Versa™ IPL","A powerful, virtually pain-free Intense Pulsed Light treatment with SmartPulse™ technology that treats premature aging — uneven skin tone, sun damage and broken capillaries — as well as acne, with a real-time cooling system for comfort and safety."],
+   ["Venus Legacy™ Body Contouring","Your best option for combating stubborn fat areas and cellulite, combining VariPulse™ technology with proven 3D™ MP2 energy for increased circulation, immediate plumping and firmer-looking skin."],
+   ["Venus Viva™ Resurfacing","Nano-fractional radiofrequency skin resurfacing to smooth texture, refine pores and improve the appearance of scars and fine lines."],
+   ["BELA MD","Combines multiple technologies into one comfortable treatment — the surface is exfoliated, the skin deeply hydrated and infused with powerful ingredients, and the face and neck stimulated for immediate, visible tone and luminosity."],
+   ["Luminfusion™","Dermalogica's latest professional treatment — a stacked exfoliation with an anti-aging retinol peel, nanofusion and red light therapy. Immediate luminosity is increased by 29% and you stay 26% more luminous for two weeks."],
+   ["Red Light Therapy","Celluma™ red light therapy, alone or paired with facials and resurfacing, to stimulate collagen, reduce inflammation and improve uneven pigmentation, fine lines and overall skin health."],
+   ["Exosomes","An advanced treatment boost that decreases healing time, improves skin barrier function, increases hydration and resilience — turning a treatment outcome from moderate to wow."]
+ ]},
+ {name:"Medical Spa",items:[
+   ["Medical Aesthetics Consultation","A $50 consultation with Board Certified Dr. Byron Ham to determine whether a medical treatment is right for you — thoughtful, unhurried and honest."],
+   ["Anti-Wrinkle & Filler Treatments","Medical aesthetic treatments provided by Dr. Ham, whose keen aesthetic eye makes his work very natural looking, alongside skin resurfacing and scar revision."],
+   ["Skin Resurfacing & Scar Revision","Physician-led resurfacing to improve the look of scarring and restore smoother, healthier-looking skin."]
+ ]}
+];
+
+/* ===== Build treatments ===== */
+const gc=document.getElementById('treatmentGroups');
+const sel=document.getElementById('bookTreatment');
+sel.innerHTML='<option value="">General enquiry</option>';
+groups.forEach(g=>{
+  const sec=document.createElement('div');
+  sec.className='tgroup reveal';
+  let html=`<h3>${g.name}</h3><div class="rule"></div><div class="tgrid">`;
+  g.items.forEach(it=>{
+    html+=`<div class="tcard" onclick="openTreat('${g.name.replace(/'/g,"\\'")}','${it[0].replace(/'/g,"\\'")}',this)" data-desc="${it[1].replace(/"/g,'&quot;')}"><h4>${it[0]}</h4><span class="more">Learn more +</span></div>`;
+    const o=document.createElement('option');o.value=it[0];o.textContent=it[0];sel.appendChild(o);
+  });
+  html+='</div>';
+  sec.innerHTML=html;
+  gc.appendChild(sec);
+});
+
+/* ===== Modals ===== */
+function openTreat(group,title,el){
+  document.getElementById('tmGroup').textContent=group;
+  document.getElementById('tmTitle').textContent=title;
+  document.getElementById('tmDesc').textContent=el.getAttribute('data-desc');
+  document.getElementById('treatModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function openBooking(pref){
+  document.getElementById('bookForm').style.display='block';
+  document.getElementById('bookSuccess').style.display='none';
+  if(pref){document.getElementById('bookTreatment').value=pref;}
+  document.getElementById('bookModal').classList.add('open');
+  document.body.style.overflow='hidden';
+  closeMenu();
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+function submitBooking(e){
+  e.preventDefault();
+  document.getElementById('bookForm').style.display='none';
+  document.getElementById('bookSuccess').style.display='block';
+  return false;
+}
+document.querySelectorAll('.modal-ov').forEach(m=>{
+  m.addEventListener('click',ev=>{if(ev.target===m)closeModal(m.id);});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-ov.open').forEach(m=>closeModal(m.id));});
+
+/* ===== Nav ===== */
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',window.scrollY>60);});
+const ham=document.getElementById('hamburger'),nl=document.getElementById('navLinks');
+function closeMenu(){nl.classList.remove('open');}
+ham.addEventListener('click',()=>nl.classList.toggle('open'));
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+
+/* ===== Reveal ===== */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('show');io.unobserve(en.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
