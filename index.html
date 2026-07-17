@@ -39,7 +39,8 @@ img{max-width:100%;display:block}
 header{position:fixed;top:0;left:0;right:0;z-index:900;transition:.4s;padding:20px 0}
 header.scrolled{background:rgba(251,250,246,.96);box-shadow:0 4px 30px rgba(51,80,122,.08);padding:12px 0;backdrop-filter:blur(8px)}
 nav{display:flex;align-items:center;justify-content:space-between}
-.logo-box{background:var(--slate);padding:10px 18px;border-radius:3px;transition:.4s}
+.logo-box{background:rgba(251,250,246,.92);padding:9px 18px;border-radius:4px;transition:.4s;box-shadow:0 2px 14px rgba(51,80,122,.10)}
+header.scrolled .logo-box{background:transparent;box-shadow:none}
 header.scrolled .logo-box{padding:7px 14px}
 .logo-box img{height:34px;width:auto}
 .nav-links{display:flex;align-items:center;gap:34px;list-style:none}
@@ -112,7 +113,7 @@ section{padding:110px 0}
 /* Footer */
 footer{background:#28405f;color:#cdd6e4;padding:60px 0 30px}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
-.foot-logo{background:var(--slate);display:inline-block;padding:10px 16px;border-radius:3px;margin-bottom:18px}
+.foot-logo{display:inline-block;margin-bottom:18px}
 .foot-logo img{height:32px}
 footer h5{font-family:'Jost';font-weight:400;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--azure-soft);margin-bottom:16px}
 footer ul{list-style:none}
@@ -162,6 +163,7 @@ footer a:hover{color:#fff}
   .modal{padding:36px 26px}
 }
 </style>
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
 
@@ -277,7 +279,7 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <span class="foot-logo"><img src="img/azure-logo.png" alt="Azure Skin Care + Medical Spa"></span>
+        <span class="foot-logo"><img src="img/azure-logo-cream.png" alt="Azure Skin Care + Medical Spa"></span>
         <p class="foot-tag">Self-renewal, a few unhurried hours at a time.</p>
       </div>
       <div>
@@ -438,6 +440,8 @@ const io=new IntersectionObserver((entries)=>{
   entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('show');io.unobserve(en.target);}});
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* safety net: never leave content hidden */
+setTimeout(()=>document.querySelectorAll('.reveal:not(.show)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<window.innerHeight)el.classList.add('show');}),1500);
 </script>
 </body>
 </html>
